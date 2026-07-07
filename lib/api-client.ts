@@ -1,7 +1,18 @@
 import axios from "axios";
 
+// Normalize so values like "https://api.up.railway.app/" or a missing
+// protocol don't silently break every request.
+function resolveBaseUrl() {
+  let url = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000").trim();
+  url = url.replace(/\/+$/, "");
+  if (!/^https?:\/\//i.test(url)) {
+    url = `https://${url}`;
+  }
+  return url;
+}
+
 const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000",
+  baseURL: resolveBaseUrl(),
   headers: {
     "Content-Type": "application/json",
   },

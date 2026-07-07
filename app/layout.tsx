@@ -11,7 +11,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Community Skill-Swap",
+  title: "Community Skill Swap",
   description: "Offer what you know. Learn what you don't.",
 };
 
